@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+
+:root {
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-inter: "Inter";
+  --font-cormorant: "Cormorant Garamond";
+  --font-great-vibes: "Great Vibes";
+  --font-lora: "Lora";
+  --font-syne: "Syne";
+  --font-playfair: "Playfair Display";
+  --font-cinzel: "Cinzel";
+  --font-fraunces: "Fraunces";
+  --font-bodoni: "Bodoni Moda";
+  --font-noto-devanagari: "Noto Sans Devanagari";
+  --font-noto-serif-devanagari: "Noto Serif Devanagari";
+
+  --surface-ivory: #fbf7f2;
+  --surface-card: #ffffff;
+  --ink-primary: #1c1614;
+  --ink-secondary: #5c504b;
+  --brand-maroon: #5e1722;
+  --brand-maroon-deep: #3d0c14;
+  --brand-gold: #c69a4b;
+  --border-subtle: #e7ddd2;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Template font utility bindings */
+.font-royal-display {
+  font-family: var(--font-cormorant), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+.font-devanagari-serif {
+  font-family: var(--font-noto-serif-devanagari), var(--font-cormorant), serif;
+}
+.font-floral-script {
+  font-family: var(--font-great-vibes), var(--font-noto-serif-devanagari), cursive;
+}
+.font-floral-serif {
+  font-family: var(--font-lora), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+.font-minimal-display {
+  font-family: var(--font-syne), var(--font-inter), var(--font-noto-devanagari), sans-serif;
+}
+.font-minimal-editorial {
+  font-family: var(--font-playfair), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+.font-palace-display {
+  font-family: var(--font-cinzel), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+.font-beach-display {
+  font-family: var(--font-fraunces), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+.font-midnight-display {
+  font-family: var(--font-bodoni), var(--font-noto-serif-devanagari), Georgia, serif;
+}
+
+/* Safe area padding helper for mobile floating buttons */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.bottom-safe {
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(80, 50, 30, 0.045) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+}
+
+/* Scalloped subtle arch clip */
+.jharokha-frame {
+  border-radius: 999px 999px 14px 14px;
+}
+
+/* Subtle shimmer for midnight stars */
+@keyframes softTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+.twinkle {
+  animation: softTwinkle 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+    opacity: 0.45;
+  }
+}
